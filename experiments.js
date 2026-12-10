@@ -111,3 +111,37 @@ for(let i=0;i<64;i++){
 }
 element('budget').oninput=drawRoute;
 element('clear-grid').onclick=()=>{walls.clear();drawRoute()};drawRoute();
+
+async function nextTokenScores(generator, prompt) {
+  const inputs = generator.tokenizer(prompt);
+  const { logits } = await generator.model(inputs);
+  return logits.data.slice(-logits.dims.at(-1));
+}
+
+function tokenSummary(scores, token) {
+  const maximum = scores.reduce((best, score) => Math.max(best, score), -Infinity);
+  const denominator = scores.reduce((sum, score) => sum + Math.exp(score - maximum), 0);
+  const probability = Math.exp(scores[token] - maximum) / denominator;
+  const rank = 1 + scores.reduce((count, score) => count + Number(score > scores[token]), 0);
+  return { percent: 100 * probability, rank };
+}
+
+bindRun('compare-context', 'context-result', async report => {
+  const first = element('context-a').value.trim();
+  const second = element('context-b').value.trim();
+  if (!first || !second) throw Error('Enter both prompts before comparing.');
+  const generator = await pipelineFor('text-generation', 'Xenova/distilgpt2', report);
+  report('Scoring both prompts…');
+  const original = await nextTokenScores(generator, first);
+  const edited = await nextTokenScores(generator, second);
+  const token = original.reduce((best, score, id) => score > original[best] ? id : best, 0);
+  const a = tokenSummary(original, token);
+  const b = tokenSummary(edited, token);
+  const difference = b.percent - a.percent;
+  report([
+    'Tracked token  ' + JSON.stringify(generator.tokenizer.decode([token])),
+    'Prompt A  ' + a.percent.toFixed(2) + '% · rank ' + a.rank,
+    'Prompt B  ' + b.percent.toFixed(2) + '% · rank ' + b.rank,
+    'Change  ' + (difference > 0 ? '+' : '') + difference.toFixed(2) + ' percentage points'
+  ].join('\n'));
+});
