@@ -13,6 +13,8 @@ window.PROFILE = {
  ],
  experience:[
  ["Data Governance","United States Tech Consultants","Sep 2025 – Present","Connect catalog records to physical assets in Informatica Axon, EDC and Databricks. Reconcile metadata, glossary terms, ownership and attribute definitions; support reporting with Excel, Power BI and Adobe Analytics."],
+ ["Artificial Intelligence Researcher","Innovation and Research Promotion · Part-time","Jun 2024 – Present","Research AI ethics in medicine and collaborate with universities to bring industrial projects into academic research. Lead AI research and development at a startup focused on research and innovation. Areas of work include large language models, computer vision and industrial AI ethics."],
+ ["AI Software Engineer","Techohub Systems · Part-time · Hybrid","Oct 2023 – Apr 2026","Led AI software architecture, design and development, as well as research and development. Applied knowledge engineering and computer science."],
  ["Computer Vision Developer","The Disrupt Lab","Oct 2024 – Mar 2026","Developed real-time PPE detection with YOLOv8 and custom datasets. Built person counting, occupancy monitoring and blocked-exit detection, surfacing safety events in a user interface."],
  ["Machine Learning Intern","CISNR, UET Peshawar","Nov 2022 – May 2023","Trained a MobileNetV2 driver-drowsiness detector and deployed it on Raspberry Pi 4. Developed Android image clustering and pose estimation for gesture classification."],
  ["Computer Science Teacher","IPHS Kalaya","Jan 2019 – Jan 2020","Taught introductory computing and designed practical classroom activities."]
